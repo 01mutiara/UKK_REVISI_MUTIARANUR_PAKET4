@@ -1,0 +1,34 @@
+<?php
+$kunci = isset($_POST['kunci'])?$_POST['kunci']:'';
+?>
+<h4> Pencarian Buku: "<?= $kunci ?>"</h4>
+<form action="?halaman-pencarian" method="post">
+<label class="text-muted">Yuk Cari Judul Buku</label>
+<input type="text" name="kunci" class="form-control mb-2" required placeholder="Masukan Judul Buku">
+<button type="submit" class="btn btn-primary"> Cari</button>
+</form>
+<div class="row mt-2">
+<?php 
+include '../koneksi.php'; 
+$data_buku = mysqli_query($koneksi, "SELECT * FROM buku WHERE judul LIKE '%$kunci%'");
+
+foreach ($data_buku as $buku) {
+?>
+<div class="col-md-3">
+<div class="card shadow-sm p-3">
+<h5><?= $buku['judul'] ?></h5>
+<p><strong>Pengarang:</strong> <?= $buku ['pengarang'] ?></p>
+<p><strong>Pengarang:</strong> <?= $buku [ 'penerbit'] ?></p> 
+<p><strong>Diterbitkan tahun :</strong> <?= $buku['tahun'] ?></p>
+<?php if ($buku['status'] == "Ada") { ?>
+ Ada</span>
+<a href="?halaman-dipinjam&id=<?= $buku['id_buku'] ?>" class="btn btn-primary text-white"
+onclick="return confirm('dipinjam Buku <?= $buku['judul'] ?>..?')">Pinjam Buku</a>
+<?php } else { ?>
+<span class="badge bg-danger mb-1">Tidak Ada</span>
+<a href="?halaman-dipinjam&id=<?= $buku["id_buku"] ?>" class="btn btn-primary text-white disabled"> Pinjam Buku</a>
+<?php } ?>
+</div>
+</div>
+<?php } ?>
+</div>
